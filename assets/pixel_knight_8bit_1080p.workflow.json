@@ -1,0 +1,888 @@
+{
+  "id": "6e7c8fc2-de33-4aeb-bdc3-5380c4f193b6",
+  "revision": 0,
+  "last_node_id": 16,
+  "last_link_id": 11,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "UNet名称",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "数据类型",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "moss_image_base_bf16.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "moss_image_base_bf16.safetensors",
+        "weight_dtype": "default"
+      },
+      "title": "UNETLoader · MOSS-Image-Base bf16"
+    },
+    {
+      "id": 2,
+      "type": "SkipLayerGuidanceDiTSimple",
+      "pos": [
+        440,
+        690
+      ],
+      "size": [
+        398.691015625,
+        130
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "showAdvanced": true,
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "localized_name": "双层",
+          "name": "double_layers",
+          "type": "STRING",
+          "widget": {
+            "name": "double_layers"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "单层",
+          "name": "single_layers",
+          "type": "STRING",
+          "widget": {
+            "name": "single_layers"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "开始百分比",
+          "name": "start_percent",
+          "type": "FLOAT",
+          "widget": {
+            "name": "start_percent"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "结束百分比",
+          "name": "end_percent",
+          "type": "FLOAT",
+          "widget": {
+            "name": "end_percent"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "SLG: skip uncond layer 22",
+      "properties": {
+        "Node name for S&R": "SkipLayerGuidanceDiTSimple"
+      },
+      "widgets_values": [
+        "",
+        "22",
+        0,
+        1
+      ],
+      "widgets_values_named": {
+        "double_layers": "",
+        "single_layers": "22",
+        "start_percent": 0,
+        "end_percent": 1
+      }
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [
+        40,
+        180
+      ],
+      "size": [
+        360,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "CLIP名称",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "类型",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "设备",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            3,
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3.5_9b_int8_convrot.safetensors",
+        "moss_image",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3.5_9b_int8_convrot.safetensors",
+        "type": "moss_image",
+        "device": "default"
+      },
+      "title": "CLIPLoader · Qwen3.5 text encoder"
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        320
+      ],
+      "size": [
+        360,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae名称",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "flux2-vae.safetensors"
+      },
+      "title": "VAELoader · flux2-vae"
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [
+        440,
+        60
+      ],
+      "size": [
+        460,
+        420
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        },
+        {
+          "localized_name": "文本",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "Positive Prompt (正向提示词)",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "8-bit pixel art, a wide widescreen retro video game illustration of a lone knight resting against a giant tree in an endless prairie at sunset. A knight in full steel plate armor — closed great helm with a narrow eye slit, layered pauldrons, breastplate, gauntlets, greaves and sabatons, a long crimson cloak — leans against the thick gnarled trunk of an enormous ancient tree, body turned three-quarters toward the viewer. Both armored hands hold a massive two-handed greatsword upright in front of him, the long blade pointing down with its tip planted in the grass and its wide crossguard beneath his hands. The old tree stands on the left, its rough dark bark and huge canopy of deep green leaves spreading across the top of the picture. To the right, an endless flat sea of tall wild grass rolls to the horizon under an immense evening sky. Gentle wind sweeps over the plain: waves of golden-green grass bend to one side, the knight's cloak and the tree's leaves stream sideways, a few blades of grass and small leaves drift through the air. It is late evening, just before sunset; a huge golden-orange sun touches the horizon, the sky glows in bands of violet, magenta, burnt orange and gold, and warm rim light outlines the armor and the tree trunk against the dusk. Long shadows fall across the foreground grass. Authentic 8-bit pixel art with crisp hard-edged square pixels, chunky pixel clusters, dark pixel outlines, a limited retro color palette, ordered dithering in the sky, flat shaded forms, no anti-aliasing, no blur, no text, no watermark."
+      ],
+      "widgets_values_named": {
+        "text": "8-bit pixel art, a wide widescreen retro video game illustration of a lone knight resting against a giant tree in an endless prairie at sunset. A knight in full steel plate armor — closed great helm with a narrow eye slit, layered pauldrons, breastplate, gauntlets, greaves and sabatons, a long crimson cloak — leans against the thick gnarled trunk of an enormous ancient tree, body turned three-quarters toward the viewer. Both armored hands hold a massive two-handed greatsword upright in front of him, the long blade pointing down with its tip planted in the grass and its wide crossguard beneath his hands. The old tree stands on the left, its rough dark bark and huge canopy of deep green leaves spreading across the top of the picture. To the right, an endless flat sea of tall wild grass rolls to the horizon under an immense evening sky. Gentle wind sweeps over the plain: waves of golden-green grass bend to one side, the knight's cloak and the tree's leaves stream sideways, a few blades of grass and small leaves drift through the air. It is late evening, just before sunset; a huge golden-orange sun touches the horizon, the sky glows in bands of violet, magenta, burnt orange and gold, and warm rim light outlines the armor and the tree trunk against the dusk. Long shadows fall across the foreground grass. Authentic 8-bit pixel art with crisp hard-edged square pixels, chunky pixel clusters, dark pixel outlines, a limited retro color palette, ordered dithering in the sky, flat shaded forms, no anti-aliasing, no blur, no text, no watermark."
+      }
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [
+        440,
+        520
+      ],
+      "size": [
+        460,
+        120
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 4
+        },
+        {
+          "localized_name": "文本",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "Negative Prompt (负向提示词)",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "nsfw, worst quality, bad anatomy, watermark, jpeg artifact, text, signature, logo, blurry, smooth gradient, anti-aliasing, photorealistic, 3d render, extra limbs, extra swords, deformed hands, lowres"
+      ],
+      "widgets_values_named": {
+        "text": "nsfw, worst quality, bad anatomy, watermark, jpeg artifact, text, signature, logo, blurry, smooth gradient, anti-aliasing, photorealistic, 3d render, extra limbs, extra swords, deformed hands, lowres"
+      }
+    },
+    {
+      "id": 7,
+      "type": "EmptyFlux2LatentImage",
+      "pos": [
+        940,
+        60
+      ],
+      "size": [
+        300,
+        106
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "batch_size",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyFlux2LatentImage"
+      },
+      "widgets_values": [
+        1920,
+        1088,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1920,
+        "height": 1088,
+        "batch_size": 1
+      },
+      "title": "Empty Latent 1920×1088 (16:9)"
+    },
+    {
+      "id": 8,
+      "type": "KSampler",
+      "pos": [
+        1280,
+        60
+      ],
+      "size": [
+        320,
+        576
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        },
+        {
+          "localized_name": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 5
+        },
+        {
+          "localized_name": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 6
+        },
+        {
+          "localized_name": "Latent图像",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 7
+        },
+        {
+          "localized_name": "种子",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "步数",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "采样器名称",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "调度器",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "降噪",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        20261217,
+        "fixed",
+        50,
+        3,
+        "euler",
+        "sgm_uniform",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 20261217,
+        "control_after_generate": "fixed",
+        "steps": 50,
+        "cfg": 3,
+        "sampler_name": "euler",
+        "scheduler": "sgm_uniform",
+        "denoise": 1
+      },
+      "title": "KSampler (50 steps · CFG 3.0)"
+    },
+    {
+      "id": 9,
+      "type": "VAEDecode",
+      "pos": [
+        1640,
+        60
+      ],
+      "size": [
+        210,
+        46
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "Latent",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 8
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "title": "VAEDecode"
+    },
+    {
+      "id": 10,
+      "type": "SaveImage",
+      "pos": [
+        2260,
+        60
+      ],
+      "size": [
+        560,
+        600
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图片",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 11
+        },
+        {
+          "localized_name": "文件名前缀",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "pixel_knight_8bit"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "pixel_knight_8bit"
+      },
+      "title": "SaveImage (pixel_knight_8bit)"
+    },
+    {
+      "id": 15,
+      "type": "MarkdownNote",
+      "pos": [
+        40,
+        880
+      ],
+      "size": [
+        1260,
+        420
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "# 🛡️ 8-bit 像素骑士 · 落日草原（1920×1080）\n\n这个工作流就是产出成品图 `pixel_knight_8bit_1920x1080.png` 所用的版本：**MOSS-Image-Base + 纯文本提示词**，已去掉模板里的布局框分支，打开即可直接改、直接运行。\n\n## 想改什么，就改哪里\n- **换画面内容**：编辑 `Positive Prompt (正向提示词)`；`Negative Prompt` 是排除项。\n- **换构图 / 抽卡**：改 `KSampler` 的 `seed`（当前 **20261217**，已设为 fixed），再点「运行」。\n- **换尺寸**：`Empty Latent` 的 width / height 必须是 16 的倍数。16:9 用 **1920×1088**，后面接的 `ImageCrop`（width 1920, height 1080, x 0, y 4）会自动裁成精确的 **1920×1080**；若改其他尺寸，记得同步改 Empty Latent 和 ImageCrop。\n- **换风格 / 模型**：上方三个 Loader 里选（当前只有这套 MOSS-Image 模型）。\n\n## 当前参数（与成品一致）\n- UNET：`moss_image_base_bf16.safetensors`　CLIP：`qwen3.5_9b_int8_convrot.safetensors`（type=moss_image）　VAE：`flux2-vae.safetensors`\n- 采样：**50 步 · CFG 3.0 · euler / sgm_uniform**\n- SkipLayerGuidance：single_layers=22，start=0，end=1.0\n- 输出：`SaveImage` 前缀 `pixel_knight_8bit`（保存在 mossui 的 ComfyUI/output 目录，建议先复制一份再改）\n- 流程：Text Encode → KSampler → VAEDecode → ImageCrop（1920×1080）→ SaveImage\n\n原来的 bbox 布局框模板 `moss_image_t2i_bbox.json` 未被改动，仍可继续使用。\n"
+      ],
+      "widgets_values_named": {
+        "text": "# 🛡️ 8-bit 像素骑士 · 落日草原（1920×1080）\n\n这个工作流就是产出成品图 `pixel_knight_8bit_1920x1080.png` 所用的版本：**MOSS-Image-Base + 纯文本提示词**，已去掉模板里的布局框分支，打开即可直接改、直接运行。\n\n## 想改什么，就改哪里\n- **换画面内容**：编辑 `Positive Prompt (正向提示词)`；`Negative Prompt` 是排除项。\n- **换构图 / 抽卡**：改 `KSampler` 的 `seed`（当前 **20261217**，已设为 fixed），再点「运行」。\n- **换尺寸**：`Empty Latent` 的 width / height 必须是 16 的倍数。16:9 用 **1920×1088**，后面接的 `ImageCrop`（width 1920, height 1080, x 0, y 4）会自动裁成精确的 **1920×1080**；若改其他尺寸，记得同步改 Empty Latent 和 ImageCrop。\n- **换风格 / 模型**：上方三个 Loader 里选（当前只有这套 MOSS-Image 模型）。\n\n## 当前参数（与成品一致）\n- UNET：`moss_image_base_bf16.safetensors`　CLIP：`qwen3.5_9b_int8_convrot.safetensors`（type=moss_image）　VAE：`flux2-vae.safetensors`\n- 采样：**50 步 · CFG 3.0 · euler / sgm_uniform**\n- SkipLayerGuidance：single_layers=22，start=0，end=1.0\n- 输出：`SaveImage` 前缀 `pixel_knight_8bit`（保存在 mossui 的 ComfyUI/output 目录，建议先复制一份再改）\n- 流程：Text Encode → KSampler → VAEDecode → ImageCrop（1920×1080）→ SaveImage\n\n原来的 bbox 布局框模板 `moss_image_t2i_bbox.json` 未被改动，仍可继续使用。\n"
+      },
+      "title": "使用说明 · READ ME",
+      "color": "#223344",
+      "bgcolor": "#101820"
+    },
+    {
+      "id": 16,
+      "type": "ImageCrop",
+      "pos": [
+        1900,
+        60
+      ],
+      "size": [
+        300,
+        200
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 10
+        },
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "x",
+          "name": "x",
+          "type": "INT",
+          "widget": {
+            "name": "x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "y",
+          "name": "y",
+          "type": "INT",
+          "widget": {
+            "name": "y"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            11
+          ]
+        }
+      ],
+      "title": "ImageCrop → 1920×1080 (上下各裁 4px)",
+      "properties": {
+        "Node name for S&R": "ImageCrop"
+      },
+      "widgets_values": [
+        1920,
+        1080,
+        0,
+        4
+      ],
+      "widgets_values_named": {
+        "width": 1920,
+        "height": 1080,
+        "x": 0,
+        "y": 4
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      2,
+      0,
+      8,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      3,
+      0,
+      5,
+      0,
+      "CLIP"
+    ],
+    [
+      4,
+      3,
+      0,
+      6,
+      0,
+      "CLIP"
+    ],
+    [
+      5,
+      5,
+      0,
+      8,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      6,
+      0,
+      8,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      7,
+      0,
+      8,
+      3,
+      "LATENT"
+    ],
+    [
+      8,
+      8,
+      0,
+      9,
+      0,
+      "LATENT"
+    ],
+    [
+      9,
+      4,
+      0,
+      9,
+      1,
+      "VAE"
+    ],
+    [
+      10,
+      9,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      11,
+      16,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.62,
+      "offset": [
+        20,
+        80
+      ]
+    },
+    "frontendVersion": "1.55.16",
+    "VHS_latentpreview": true,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": false,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

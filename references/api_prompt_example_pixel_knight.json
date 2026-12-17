@@ -1,0 +1,117 @@
+{
+  "prompt": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "moss_image_base_bf16.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "2": {
+      "class_type": "SkipLayerGuidanceDiTSimple",
+      "inputs": {
+        "double_layers": "",
+        "single_layers": "22",
+        "start_percent": 0,
+        "end_percent": 1,
+        "model": [
+          "1",
+          0
+        ]
+      }
+    },
+    "3": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3.5_9b_int8_convrot.safetensors",
+        "type": "moss_image",
+        "device": "default"
+      }
+    },
+    "4": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "flux2-vae.safetensors"
+      }
+    },
+    "5": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "8-bit pixel art, a wide widescreen retro video game illustration of a lone knight resting against a giant tree in an endless prairie at sunset. A knight in full steel plate armor — closed great helm with a narrow eye slit, layered pauldrons, breastplate, gauntlets, greaves and sabatons, a long crimson cloak — leans against the thick gnarled trunk of an enormous ancient tree, body turned three-quarters toward the viewer. Both armored hands hold a massive two-handed greatsword upright in front of him, the long blade pointing down with its tip planted in the grass and its wide crossguard beneath his hands. The old tree stands on the left, its rough dark bark and huge canopy of deep green leaves spreading across the top of the picture. To the right, an endless flat sea of tall wild grass rolls to the horizon under an immense evening sky. Gentle wind sweeps over the plain: waves of golden-green grass bend to one side, the knight's cloak and the tree's leaves stream sideways, a few blades of grass and small leaves drift through the air. It is late evening, just before sunset; a huge golden-orange sun touches the horizon, the sky glows in bands of violet, magenta, burnt orange and gold, and warm rim light outlines the armor and the tree trunk against the dusk. Long shadows fall across the foreground grass. Authentic 8-bit pixel art with crisp hard-edged square pixels, chunky pixel clusters, dark pixel outlines, a limited retro color palette, ordered dithering in the sky, flat shaded forms, no anti-aliasing, no blur, no text, no watermark.",
+        "clip": [
+          "3",
+          0
+        ]
+      }
+    },
+    "6": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "nsfw, worst quality, bad anatomy, watermark, jpeg artifact, text, signature, logo, blurry, smooth gradient, anti-aliasing, photorealistic, 3d render, extra limbs, extra swords, deformed hands, lowres",
+        "clip": [
+          "3",
+          0
+        ]
+      }
+    },
+    "7": {
+      "class_type": "EmptyFlux2LatentImage",
+      "inputs": {
+        "width": 1920,
+        "height": 1088,
+        "batch_size": 1
+      }
+    },
+    "8": {
+      "class_type": "KSampler",
+      "inputs": {
+        "seed": 20261217,
+        "steps": 50,
+        "cfg": 3,
+        "sampler_name": "euler",
+        "scheduler": "sgm_uniform",
+        "denoise": 1,
+        "model": [
+          "2",
+          0
+        ],
+        "positive": [
+          "5",
+          0
+        ],
+        "negative": [
+          "6",
+          0
+        ],
+        "latent_image": [
+          "7",
+          0
+        ]
+      }
+    },
+    "9": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "8",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ]
+      }
+    },
+    "10": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "filename_prefix": "pixel_knight_8bit",
+        "images": [
+          "9",
+          0
+        ]
+      }
+    }
+  },
+  "client_id": "dsh-pixel-knight"
+}
